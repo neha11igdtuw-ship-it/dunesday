@@ -7,6 +7,8 @@ parallel futures and tests each possible response before you commit to one.
 
 Built for **Dunesday, Track 1: Project Doomsday** by **Neha, CSE '29**.
 
+**Live app:** https://sietch-5c94.onrender.com/ (the free server can take about a minute to wake)
+
 ![Live network map showing an attack spreading](deck/assets/map.jpg)
 
 ## The problem
@@ -83,7 +85,7 @@ apply. One free web service builds the UI and serves it together with the API.
 | `backend/multiverse.py` | Response forecasting |
 | `backend/engine.py`, `main.py` | Orchestration, reports and API |
 | `frontend/` | React dashboard and guide |
-| `deck/` | Slides and demo script |
+| `deck/` | Slides and demo script. Rebuild with `pip install python-pptx pillow qrcode`, then `python deck/make_deck.py` |
 
 ## Limitations
 - The network, attacks and training data are simulated, so the accuracy does not carry over to real traffic.

@@ -5,6 +5,7 @@ All artwork is drawn with native shapes; the only pictures are screenshots of th
 """
 import random
 
+import qrcode
 from PIL import Image
 from pptx import Presentation
 from pptx.dml.color import RGBColor
@@ -223,14 +224,32 @@ for i, (accent, emoji, head, body) in enumerate([
     text(s, x, top + 0.15, 2.0, 0.4, head, 18, WHITE, True, PP_ALIGN.CENTER)
     text(s, x + 0.1, top + 0.6, 1.8, 1.0, body, 13, WHITE, align=PP_ALIGN.CENTER)
 
-# Thank you
+# Thank you, with QR codes for the live app and the source
+def link(s, x, label, url, shown, accent):
+    png = f"deck/assets/qr_{label.split()[0].lower()}.png"
+    qrcode.make(url, border=4, box_size=12).save(png)
+    shape(s, MSO_SHAPE.ROUNDED_RECTANGLE, x, 2.55, 4.6, 4.35, WHITE, accent).adjustments[0] = 0.06
+    text(s, x, 2.65, 4.6, 0.45, label, 20, accent, True, PP_ALIGN.CENTER)
+    s.shapes.add_picture(png, Inches(x + 0.8), Inches(3.15), width=Inches(3.0)).click_action.hyperlink.address = url
+    tb = s.shapes.add_textbox(Inches(x + 0.1), Inches(6.2), Inches(4.4), Inches(0.6))
+    tf = tb.text_frame
+    tf.word_wrap = True
+    tf.text = shown
+    p = tf.paragraphs[0]
+    p.alignment = PP_ALIGN.CENTER
+    r = p.runs[0]
+    r.font.name, r.font.size, r.font.color.rgb = FONT, Pt(13), INK
+    r.hyperlink.address = url
+
+
 s = page()
-shape(s, MSO_SHAPE.OVAL, -1.5, 5.0, 4.5, 4.5, TINT[TEAL])
-shape(s, MSO_SHAPE.OVAL, 10.8, -1.8, 4.5, 4.5, TINT[CORAL])
-icon(s, 5.97, 1.2, 1.4, "🛡️", ORANGE)
-text(s, 0.6, 2.9, 12.1, 1.1, "Thank you", 60, ORANGE, True, PP_ALIGN.CENTER)
-text(s, 0.6, 4.2, 12.1, 0.6, "Questions? Pick an attack and watch SIETCH respond.", 22, INK, align=PP_ALIGN.CENTER)
-text(s, 0.6, 5.1, 12.1, 0.5, "Neha, CSE '29", 18, DIM, True, PP_ALIGN.CENTER)
+shape(s, MSO_SHAPE.OVAL, -1.5, 5.6, 3.6, 3.6, TINT[TEAL])
+shape(s, MSO_SHAPE.OVAL, 11.2, -1.6, 3.8, 3.8, TINT[CORAL])
+text(s, 0.6, 0.35, 12.1, 0.95, "Thank you", 54, ORANGE, True, PP_ALIGN.CENTER)
+text(s, 0.6, 1.35, 12.1, 0.45, "Questions? Scan, pick an attack and watch SIETCH respond.", 20, INK, align=PP_ALIGN.CENTER)
+text(s, 0.6, 1.85, 12.1, 0.4, "Neha, CSE '29", 16, DIM, True, PP_ALIGN.CENTER)
+link(s, 1.6, "Live app", "https://sietch-5c94.onrender.com/", "sietch-5c94.onrender.com", VIOLET)
+link(s, 7.13, "Source code", "https://github.com/neha11igdtuw-ship-it/dunesday", "github.com/neha11igdtuw-ship-it/dunesday", TEAL)
 
 prs.core_properties.title, prs.core_properties.author = "SIETCH", "Neha"
 prs.core_properties.last_modified_by = "Neha"
