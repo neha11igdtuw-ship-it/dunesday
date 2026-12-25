@@ -37,7 +37,7 @@ export default function App() {
   }, []);
 
   const onSelect = useCallback((id: string | null) => setSel(id), []);
-  if (!snap) return <div className="boot">{online ? "Syncing…" : "Connecting to SIETCH core… (start the backend on :8000)"}</div>;
+  if (!snap) return <div className="boot">{online ? "Syncing…" : "Connecting to SIETCH core… (a sleeping free server can take about a minute to wake)"}</div>;
 
   const m = snap.metrics;
   const node = snap.nodes.find(n => n.id === sel);

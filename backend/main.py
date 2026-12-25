@@ -2,9 +2,11 @@
 import asyncio
 import json
 from contextlib import asynccontextmanager
+from pathlib import Path
 
 from fastapi import FastAPI, WebSocket, WebSocketDisconnect
 from fastapi.middleware.cors import CORSMiddleware
+from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel
 
 from engine import Engine
@@ -158,3 +160,9 @@ async def ask(a: Ask):
     async with lock:
         text = await asyncio.get_running_loop().run_in_executor(None, engine.ask, a.q)
     return dict(answer=text)
+
+
+# In production the built UI is served from the same service (mounted last so /api and /ws win).
+DIST = Path(__file__).resolve().parent.parent / "frontend" / "dist"
+if DIST.is_dir():
+    app.mount("/", StaticFiles(directory=DIST, html=True), name="ui")

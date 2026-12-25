@@ -77,7 +77,7 @@ export default function Assistant({ snap }: { snap: Snapshot }) {
       const r = await fetch("/api/ask", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ q: text }) }).then(x => x.json());
       post({ from: "bot", text: r.answer });
     } catch {
-      post({ from: "bot", text: "I couldn’t reach the backend. Check that it is running on port 8000." });
+      post({ from: "bot", text: "I couldn’t reach the backend. Check that it is running, then try again." });
     }
   };
 
